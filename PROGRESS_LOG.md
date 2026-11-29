@@ -6,6 +6,14 @@
 
 ---
 
+## Session — 2026-11-29
+
+### [catalog + release] — bionic layers v19 replace v18 (10 rows)
+- Why: user (2026-11-29, Elite session): "make a v19 release like v18 style and layout", as Latest.
+- Release `bionic-layers-20261129-v19` (delivery copy, not Latest): the 10 files of proton-wine `build-bionic-layers-20261129-v19` (Latest, tag -> 15543bb7), copied by tmp/mirror-v19 run 46295009028; sha256 == the proton-wine release (table there).
+- Rows 178-182 and 190-194: v18 -> v19 (verName `... (v19)`, verCode 19, URLs -> bionic-layers-20261129-v19); versionName unchanged (11.0-3 rows still without one). 225 rows (unchanged count). URLs return 200.
+- Source: proton-wine parents at the versionCode 19 commits (14.1 d3710d85, GE 11-14 fa630b7a, 11.0-3 381d38d2, 11.0-2 15543bb7, 10.0 d2a58d78, 10.34-GE bbdf3060), CI green. v19 code device-tested on a Pocket FIT Elite before the version bump (all 10 files); the in-app update v18 -> v19 not tested. Backup `refs/backup/20261129/main-before-bionic-v19`.
+
 ## Session — 2026-11-27
 
 ### [catalog] — DXVK 3.2-a6xx GPLAsync rows (branch catalog/dxvk-3.2-a6xx-gplasync)
