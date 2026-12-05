@@ -8,6 +8,10 @@
 
 ## Session — 2026-12-04
 
+### [catalog] — FEXCore-2612-PPA + FEXCore-2612-PPA-unix (c37a20d7)
+- Added once Launchpad published fex-emu-wine 2612-1~j (user request 2026-12-04: build our pair, release, then the PPA set when Launchpad has it). Two rows after FEXCore-2612-unix, same shape; both URLs answered.
+- Backup: `refs/backup/20261205/main-before-fexcore-2612-ppa`. Proof level: files published and hash-checked; NOT device-tested.
+
 ### [catalog] — FEXCore-2612 + FEXCore-2612-unix (8b8718b9)
 - Why: upstream FEX-2612 released 2026-12-04 (tag commit 76adaa0f); user (2026-12-04): build our pair, make a release, then the PPA set when Launchpad has it.
 - Files: Nightlies release `FEXCore-2612` + archive `FexCore` (built by Nightlies run 47450483574 from the FEX-2612 tag, repacked in the 2611.1 format). Two rows after FEXCore-2611.1-gn8-unix, same shape; both URLs answer 200. 227 -> 229 rows.
