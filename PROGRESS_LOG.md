@@ -6,6 +6,13 @@
 
 ---
 
+## Session — 2026-12-08
+
+### [catalog] — DXVK 3.2.1 stable + 3.2.1-a6xx GPLAsync (6 rows: 861b324, 7e9bd92)
+- Why: upstream DXVK v3.2.1 released 2026-12-08 (tag commit 83247ae0); user: make new stables like 3.2, plus the a6xx set, all in ONE Nightlies release `dxvk-3.2.1`.
+- Rows: dxvk-3.2.1 (Dxvk), dxvk-arm64ec-3.2.1 (Dxvk-arm64ec), dxvk-gplasync-3.2.1-1 (Dxvk-gplasync), dxvk-gplasync-arm64ec-3.2.1-1 (Dxvk-gplasync-arm64ec), each after its 3.2 / 3.2-a6xx row; dxvk-gplasync-3.2.1-a6xx-1 + dxvk-gplasync-arm64ec-3.2.1-a6xx-1 point at release `dxvk-3.2.1`. All 6 URLs answer 200. 231 -> 237 rows. No BinSem (patch does not apply to 3.2.x).
+- Backup: `refs/backup/20261208/main-before-dxvk-3.2.1`. Proof level: files published and hash-checked (plain DLLs byte-identical to upstream); NOT device-tested.
+
 ## Session — 2026-12-04
 
 ### [catalog] — FEXCore-2612-PPA + FEXCore-2612-PPA-unix (c37a20d7)
