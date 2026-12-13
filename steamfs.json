@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "category": "steam-base",
+  "release": "steamfs-r1",
+  "name": "Steam screen base",
+  "version": "r1",
+  "url": "https://github.com/The412Banner/winlator-contents/releases/download/steamfs-r1/steamfs.tar.zst",
+  "sha256": "c9563e79afac81fcb7100364bfd676edf819c20ae3e67dfbb09a0ecec8a65243",
+  "size": 38090333,
+  "file_size": 38090333,
+  "note": "Small Linux base for Bannerlator's Steam screen: the files Valve's Steam client opens in that mode, cut from the linuxfs-r9 runtime, with the packages' licence texts. Contains no Valve software - the client is fetched from Valve by the app. Built by tools/steamfs/build.sh in the Bannerlator repo."
+}
