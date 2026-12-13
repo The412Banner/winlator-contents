@@ -6,6 +6,17 @@
 
 ---
 
+## Session — 2026-12-12 (v20 layers)
+
+### [catalog] — Bionic layers v20 (10 rows v19 -> v20: 960712c)
+- Why: user (Odin 3 Portal, ~20:20 EST): "just build and release them like usual, add to bannerlator catalog" (device tests skipped by the user).
+- Release `bionic-layers-20261212-v20` (not Latest, tag -> 7b709804): 10 delivery copies of proton-wine `build-bionic-layers-20261212-v20`, copied by tmp/mirror-v20 run 49050932582; all 10 sha256 == the proton-wine assets (GitHub digests compared).
+- `contents.json`: the 10 v19 rows now point at the v20 release, verName "(v20)", verCode 20; same shape (11.0-3 rows still without versionName). 237 rows. All 10 URLs answer (206 range). raw main shows 10 v20 rows.
+- Proof level: CI-built; only the DroidDeck-Proton 11.0-14.1 arm64ec code was device-tested (Pocket FIT, 2026-12-07). In-app update v19 -> v20 not tested.
+- Backup: refs/backup/20261212/main-before-bionic-v20 = 7b70980. v19 release kept.
+
+---
+
 ## Session — 2026-12-12
 
 ### [steamlite] — SteamLite v13 published (asset replaced, catalog 13, agent-src p11: 4860d3a)
