@@ -1,7 +1,7 @@
 # SteamLite agent (steam.exe) — corresponding source
 
 GPL-3.0 clean-room Steam agent shipped inside `steamlite.tzst` (release `steamlite-v1`,
-package version 12, agent "p10", 2026-11-27). Derived from WinNative's
+package version 13, agent "p11", 2026-12-12). Derived from WinNative's
 `wn-steam-launcher` (GPL-3.0) — see NOTICE.md for attribution and the change history.
 
 Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
@@ -9,8 +9,8 @@ Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
     x86_64-w64-mingw32-g++-posix -std=c++17 -O2 -s -static -static-libgcc -static-libstdc++ \
       -Wl,--subsystem,windows -I. -o steam.exe main.cpp clean_shutdown.cpp -ladvapi32 -lws2_32
 
-Shipped binary: md5 051d7d827265f017e359bd3027ee0cc3 (1,169,408 bytes), built by Bannerlator CI
-run 46015043546 from tools/steamlite-agent at 123d9a94 (same tree as this folder; = Bannerlator main f01f0fad).
+Shipped binary: md5 fc150ea2eff733fa5180137bdc274fac (1,169,920 bytes), built by Bannerlator CI
+run 49038464078 from tools/steamlite-agent at d449fb6d (same tree as this folder; Bannerlator branch feat/steamlite-v13).
 Only steam.exe is ours; the Valve client files in the package are not GPL (VALVE_COMPONENTS.txt).
 
 Agent p7 (2026-10-05, package v8): `steam_input.h` — Steam Input activation for the launched app
@@ -33,3 +33,10 @@ Agent p10 (2026-11-27, package v12): before an EA-chain launch (`WN_STEAM_LAUNCH
 EA's cached game licences `C:\ProgramData\Electronic Arts\EA Services\License\*.dlf` (not `*_cached`) older than
 `WN_EA_LICENCE_MAX_AGE_S` (default 600 s; negative = off), so EA fetches a fresh licence through its short token
 (OOA 4.2 cannot renew a stale licence with the Steam-linked EA app's long JWS token).
+
+Agent p11 (2026-12-12, package v13): works with Valve client build 11157027 (steamclient64.dll linked 2026-10-21)
+as well as the previous one. Checked against both binaries by the method ids in the client's IClient*Map proxies: the
+IClientEngine, IClientUser, IClientAppManager, IClientApps, IClientUtils and IClientUserStats slots the agent uses
+did not move; IClientControllerSerialized moved LoadConfigFromVDFString 38->34, ActivateConfig 40->37 and
+EnumerateControllers 102->101, so `steam_input.h` picks the slots by the pinned vftable's build; and
+IClientUserStats::RequestCurrentStats takes a trailing bool in 11157027, passed as false.
