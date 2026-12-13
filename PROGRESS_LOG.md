@@ -6,6 +6,18 @@
 
 ---
 
+## Session — 2026-12-12
+
+### [steamlite] — SteamLite v13 published (asset replaced, catalog 13, agent-src p11: 4860d3a)
+- Why: user (Odin 3 Portal): "set the new client live, for all users to get via in app update; replace the release files and update its description".
+- What: release `steamlite-v1` asset `steamlite.tzst` replaced with the v13 package (19,913,142 bytes, MD5 D3164821B200DC849BC73D13CD060972, sha256 c994e6e8…): Valve client build 11157027 (steamclient64 d69442fb, linked 2026-10-21) + matching steam.signatures / steamservice / SDL3, agent p11 (steam.exe fc150ea2, Bannerlator d449fb6d on feat/steamlite-v13, CI run 49038464078). Title "SteamLite (Real Steam / VAC) — v13"; description: v13 changelog, v12 moved under Previous versions, status adds Jedi Survivor, stale v8 asset line fixed.
+- `steamlite.json`: version 12 -> 13, file_size + file_checksum, v13 note. `steamlite/agent-src/`: main.cpp + steam_input.h = d449fb6d, README p11.
+- Device-proven before publishing (Odin, Bannerlator e637c8f0): Jedi Survivor via EA Desktop, CS 1.6 online, CS:Source secure launch. Steam Input + achievements not re-tested.
+- Verified after: live asset re-download MD5 == package; raw + contents API steamlite.json version 13.
+- Backups: v12 asset /sdcard/Download/steamlite-v12-published-backup.tzst (MD5 24FC341F…) on the Odin; ref refs/backup/20261212/main-before-steamlite-v13 = 6ca5dda.
+
+---
+
 ## Session — 2026-12-08
 
 ### [catalog] — DXVK 3.2.1 stable + 3.2.1-a6xx GPLAsync (6 rows: 861b324, 7e9bd92)
