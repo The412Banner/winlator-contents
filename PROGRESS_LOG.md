@@ -6,6 +6,15 @@
 
 ---
 
+## Session — 2026-12-15 (SteamLite v14)
+
+### [steamlite] — SteamLite v14 published (asset replaced, catalog 14, agent-src p12)
+- Why: user (Odin 3 Portal, 2026-12-15): "publish it like we did 13" (after the in-game Friends work on Bannerlator feat/steam-native).
+- What: release `steamlite-v1` asset `steamlite.tzst` replaced with the v14 package (19,915,229 bytes, MD5 BDAF37A10A0C44E9BF4B7C110660DE08, sha256 2aef052e…) = the v13 package with agent p12 (steam.exe b7ab9102, Bannerlator 834c50f3 on feat/steam-native, merged into main 51f475fc, CI run 49429112405) + steamlite.version 14 / SOURCE.txt p12; Valve files unchanged (build 11157027). Title "SteamLite (Real Steam / VAC) — v14"; description: v14 changelog, v13 moved under Previous versions.
+- `steamlite.json`: version 13 -> 14, file_size + file_checksum, v14 note. `steamlite/agent-src/`: agent_channel.h + agent_friends.h = 834c50f3, README p12.
+- Proof level: agent device-tested on the Odin (Brawlhalla sign-in, LaunchApp, friends relay at launch); the in-game turn-on not yet tried on a device; in-app update v13 -> v14 not observed yet.
+- Backups: v13 asset /sdcard/Download/steamlite-v13-published-backup.tzst (MD5 D3164821…) on the Odin; ref refs/backup/20261215/main-before-steamlite-v14.
+
 ## Session — 2026-12-12 (v20 layers)
 
 ### [catalog] — Bionic layers v20 (10 rows v19 -> v20: 960712c)
