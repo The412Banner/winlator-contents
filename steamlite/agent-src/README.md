@@ -1,7 +1,7 @@
 # SteamLite agent (steam.exe) — corresponding source
 
 GPL-3.0 clean-room Steam agent shipped inside `steamlite.tzst` (release `steamlite-v1`,
-package version 13, agent "p11", 2026-12-12). Derived from WinNative's
+package version 14, agent "p12", 2026-12-14). Derived from WinNative's
 `wn-steam-launcher` (GPL-3.0) — see NOTICE.md for attribution and the change history.
 
 Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
@@ -9,8 +9,9 @@ Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
     x86_64-w64-mingw32-g++-posix -std=c++17 -O2 -s -static -static-libgcc -static-libstdc++ \
       -Wl,--subsystem,windows -I. -o steam.exe main.cpp clean_shutdown.cpp -ladvapi32 -lws2_32
 
-Shipped binary: md5 fc150ea2eff733fa5180137bdc274fac (1,169,920 bytes), built by Bannerlator CI
-run 49038464078 from tools/steamlite-agent at d449fb6d (same tree as this folder; Bannerlator branch feat/steamlite-v13).
+Shipped binary: md5 b7ab9102f55275d5d369a1da664b84c0 (1,171,968 bytes), built by Bannerlator CI
+run 49429112405 from tools/steamlite-agent at 834c50f3 (same tree as this folder; Bannerlator branch feat/steam-native,
+merged into main 51f475fc).
 Only steam.exe is ours; the Valve client files in the package are not GPL (VALVE_COMPONENTS.txt).
 
 Agent p7 (2026-10-05, package v8): `steam_input.h` — Steam Input activation for the launched app
@@ -40,3 +41,8 @@ IClientEngine, IClientUser, IClientAppManager, IClientApps, IClientUtils and ICl
 did not move; IClientControllerSerialized moved LoadConfigFromVDFString 38->34, ActivateConfig 40->37 and
 EnumerateControllers 102->101, so `steam_input.h` picks the slots by the pinned vftable's build; and
 IClientUserStats::RequestCurrentStats takes a trailing bool in 11157027, passed as false.
+
+Agent p12 (2026-12-14, package v14): `agent_channel.h` queues the app's new `friends_on` command and `agent_friends.h`
+acts on it: a run launched without `BL_AGENT_FRIENDS=1` keeps the arguments `init()` got, and on `friends_on` it starts
+the friends/chat relay right away (or, before the game is up, when `init()` runs), answering `{"ev":"friends_on"}`.
+Older apps never send the command, so the agent then behaves exactly like p11.
