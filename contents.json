@@ -1214,10 +1214,10 @@
   },
   {
     "type": "Proton",
-    "verName": "DroidDeck-Proton-11.0-14.1-arm64ec (v20)",
+    "verName": "DroidDeck-Proton-11.0-19.1-arm64ec (v20)",
     "verCode": "20",
-    "remoteUrl": "https://github.com/The412Banner/winlator-contents/releases/download/bionic-layers-20261212-v20/DroidDeck-proton-11.0-14.1-arm64ec.wcp",
-    "versionName": "11.0-14.1-arm64ec"
+    "remoteUrl": "https://github.com/The412Banner/winlator-contents/releases/download/bionic-layers-20261212-v20/DroidDeck-proton-11.0-19.1-arm64ec.wcp",
+    "versionName": "11.0-19.1-arm64ec"
   },
   {
     "type": "Proton",
