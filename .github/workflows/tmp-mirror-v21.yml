@@ -1,0 +1,37 @@
+name: tmp v21 mirror assets
+on:
+  push:
+    branches: [ 'tmp/mirror-v21' ]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RELEASE_ID: '492813768'
+      SRC: https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21
+    steps:
+      - name: Copy the v21 files from the proton-wine release to the draft delivery release
+        run: |
+          set -euo pipefail
+          mkdir out; cd out
+          cat > SUMS <<'S'
+          a49551e04207c15f3df789e9620e9e2528f57223ddab78b6e237f5c7ca0378e6  DroidDeck-proton-11.0-19.1-arm64ec.wcp
+          d5c2e8c94010f959d7dd04817264c2a3eae6a2e3b4607e843a11e262fd7fd5e3  DroidDeck-proton-11.0-19.1-x86_64.wcp
+          8971cb52fa8e2917e62495de42648b5bc8c4faf2dd3e9877093c75fda229e87d  GE-proton-10.0-34-arm64ec.wcp
+          be8753fbd3726a681c172da9d66b024fd4dfc924ce3084ec94f08d02ed2f0003  GE-proton-11.0-14-arm64ec.wcp
+          eda8e1ab335332561dabebd672a25a96c17601b8ea37e21f31b1da6ee87356a8  GE-proton-11.0-14-x86_64.wcp
+          686a46f1134e113ffd7a1c3fe9927e09297a819ba555065f22ef105708ba5a6d  proton-10.0-4-arm64ec.wcp
+          1dbdaa5f18962c33a0cd495e440b0f9ccb100ea5f2246814768b119a6818564e  proton-11.0-2-arm64ec.wcp
+          2b8f223871c47bb5a5c33cf6fbfdc939a2042b6ea6ebf09d2d02accd292cc285  proton-11.0-2-x86_64.wcp
+          8100c42d418667a03b95887b3a79b05bc11420e8f0256f5e8fb37c4e30078041  proton-11.0-3-arm64ec.wcp
+          5de4d56f299ce2bff77007c471840bb6bfd23dea9164141c38b62b777047eac0  proton-11.0-3-x86_64.wcp
+          S
+          for f in $(awk '{print $2}' SUMS); do curl -fsSL --retry 4 -o "$f" "$SRC/$f"; done
+          sha256sum -c SUMS
+          for f in *.wcp; do
+            gh api --method POST -H "Content-Type: application/octet-stream" \
+              "https://uploads.github.com/repos/$REPO/releases/$RELEASE_ID/assets?name=$f" --input "$f" -q '.name + " " + (.size|tostring) + " " + .digest'
+          done
