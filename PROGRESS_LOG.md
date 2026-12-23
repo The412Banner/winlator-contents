@@ -6,6 +6,13 @@
 
 ---
 
+## Session — 2026-12-23
+
+### [catalog] — FEXCore-2612.1 + FEXCore-2612.1-unix (2026-12-23 9:35 AM EST)
+- Why: user (Odin 3 Portal, 9:26 AM EST): build and publish FEX 2612.1 for Bannerlator like 2612.
+- Two rows after FEXCore-2612-PPA-unix, same shape. Files: Nightlies releases FEXCore-2612.1 + FexCore, built from tag FEX-2612.1 (89de3589), Actions run 51356009444; hashes checked after upload.
+- Backup: `refs/backup/20261223/main-before-fexcore-2612.1`. NOT device-tested.
+
 ## 2026-12-16 — DroidDeck-Proton 11.0-19.1 arm64ec replaces 11.0-14.1 arm64ec (v20)
 - `contents.json` (fff23dba): the DroidDeck-Proton arm64ec row now names `DroidDeck-Proton-11.0-19.1-arm64ec (v20)`, verCode 20, versionName `11.0-19.1-arm64ec`, URL `bionic-layers-20261212-v20/DroidDeck-proton-11.0-19.1-arm64ec.wcp` (sha256 114edd6b…). x86_64 row unchanged (11.0-14.1). Backup ref `refs/backup/20261216/main-before-ddp-191` = f2637d77.
 - File attached to release `bionic-layers-20261212-v20` (same bytes as proton-wine `build-bionic-layers-20261212-v20`); 11.0-14.1 files kept. Notes got an "Update 2026-12-16" line.
