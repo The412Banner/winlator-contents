@@ -8,6 +8,10 @@
 
 ## Session — 2026-12-23
 
+### [catalog] — FEXCore-2612.1-PPA + FEXCore-2612.1-PPA-unix (7183fe70)
+- Added once Launchpad published fex-emu-wine 2612.1-1~j (user request 2026-12-23: build our pair, release, then the PPA set when Launchpad has it). Two rows after FEXCore-2612.1-unix, same shape; both URLs answered.
+- Backup: `refs/backup/20261223/main-before-fexcore-2612.1-ppa`. Proof level: files published and hash-checked; NOT device-tested.
+
 ### [catalog] — FEXCore-2612.1 + FEXCore-2612.1-unix (2026-12-23 9:35 AM EST)
 - Why: user (Odin 3 Portal, 9:26 AM EST): build and publish FEX 2612.1 for Bannerlator like 2612.
 - Two rows after FEXCore-2612-PPA-unix, same shape. Files: Nightlies releases FEXCore-2612.1 + FexCore, built from tag FEX-2612.1 (89de3589), Actions run 51356009444; hashes checked after upload.
