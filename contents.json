@@ -1430,6 +1430,18 @@
     "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/FexCore/FEXCore-2612.1-unix.wcp"
   },
   {
+    "type": "FEXCore",
+    "verName": "FEXCore-2612.1-PPA",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/FexCore/FEXCore-2612.1-PPA.wcp"
+  },
+  {
+    "type": "FEXCore",
+    "verName": "FEXCore-2612.1-PPA-unix",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/FexCore/FEXCore-2612.1-PPA-unix.wcp"
+  },
+  {
     "type": "D7VK",
     "verName": "v2.1-bc3b29b9e-nightly",
     "verCode": "0",
