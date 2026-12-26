@@ -1,24 +1,15 @@
-name: SteamLite v15
+name: SteamLite v15 usual name
 on: { push: { branches: [tmp/steamlite-v15] } }
 permissions: { contents: write }
 jobs:
   make:
     runs-on: ubuntu-latest
-    env: { GH_TOKEN: "${{ github.token }}" }
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
     steps:
-      - uses: actions/checkout@v4
       - run: |
           set -euo pipefail
-          gh release download steamlite-v1 -p steamlite.tzst
-          echo "bdaf37a10a0c44e9bf4b7c110660de08  steamlite.tzst" | md5sum -c
-          echo "d092b5b1a8c41a5b443b4a057781c03f  v15/steam.exe" | md5sum -c
-          mkdir x && tar --zstd -xf steamlite.tzst -C x && cp -a x old
-          cp v15/steam.exe v15/steamlite.version v15/SOURCE.txt x/
-          chmod 755 x/steam.exe; chmod 644 x/steamlite.version x/SOURCE.txt
-          tar -C x --numeric-owner --owner=0 --group=0 --no-recursion -cf n.tar -T v15/order.txt
-          zstd -19 -T0 -qf n.tar -o steamlite-v15.tzst
-          mkdir y && tar --zstd -xf steamlite-v15.tzst -C y
-          diff -r x y
-          diff -rq old y > d || true; cat d; test "$(wc -l < d)" = 3
-          gh release upload steamlite-v1 steamlite-v15.tzst
-          echo "RESULT $(stat -c %s steamlite-v15.tzst) $(md5sum steamlite-v15.tzst | cut -d' ' -f1)"
+          gh release download steamlite-v1 -p steamlite-v15.tzst -O steamlite.tzst
+          echo "4823b7f90bbf6e0cb7a1832cbba01d1e  steamlite.tzst" | md5sum -c
+          curl -s https://raw.githubusercontent.com/The412Banner/winlator-contents/main/steamlite.json | grep -q steamlite-v15.tzst
+          gh release upload steamlite-v1 steamlite.tzst --clobber
+          curl -sL https://github.com/The412Banner/winlator-contents/releases/download/steamlite-v1/steamlite.tzst | md5sum
