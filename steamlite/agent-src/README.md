@@ -1,7 +1,7 @@
 # SteamLite agent (steam.exe) — corresponding source
 
 GPL-3.0 clean-room Steam agent shipped inside `steamlite.tzst` (release `steamlite-v1`,
-package version 14, agent "p12", 2026-12-14). Derived from WinNative's
+package version 15, agent "p13", 2026-12-26). Derived from WinNative's
 `wn-steam-launcher` (GPL-3.0) — see NOTICE.md for attribution and the change history.
 
 Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
@@ -9,9 +9,9 @@ Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
     x86_64-w64-mingw32-g++-posix -std=c++17 -O2 -s -static -static-libgcc -static-libstdc++ \
       -Wl,--subsystem,windows -I. -o steam.exe main.cpp clean_shutdown.cpp -ladvapi32 -lws2_32
 
-Shipped binary: md5 b7ab9102f55275d5d369a1da664b84c0 (1,171,968 bytes), built by Bannerlator CI
-run 49429112405 from tools/steamlite-agent at 834c50f3 (same tree as this folder; Bannerlator branch feat/steam-native,
-merged into main 51f475fc).
+Shipped binary: md5 d092b5b1a8c41a5b443b4a057781c03f (1,173,504 bytes), built by Bannerlator CI
+run 51903216544 from tools/steamlite-agent at 638482ee (same code as this folder; Bannerlator branch
+feat/steamlite-offline).
 Only steam.exe is ours; the Valve client files in the package are not GPL (VALVE_COMPONENTS.txt).
 
 Agent p7 (2026-10-05, package v8): `steam_input.h` — Steam Input activation for the launched app
