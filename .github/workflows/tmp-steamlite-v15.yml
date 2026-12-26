@@ -10,6 +10,6 @@ jobs:
           set -euo pipefail
           gh release download steamlite-v1 -p steamlite-v15.tzst -O steamlite.tzst
           echo "4823b7f90bbf6e0cb7a1832cbba01d1e  steamlite.tzst" | md5sum -c
-          curl -s https://raw.githubusercontent.com/The412Banner/winlator-contents/main/steamlite.json | grep -q steamlite-v15.tzst
+          curl -s https://raw.githubusercontent.com/The412Banner/winlator-contents/main/steamlite.json > c.json; grep -q steamlite-v15.tzst c.json
           gh release upload steamlite-v1 steamlite.tzst --clobber
           curl -sL https://github.com/The412Banner/winlator-contents/releases/download/steamlite-v1/steamlite.tzst | md5sum
