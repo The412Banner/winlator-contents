@@ -6,6 +6,15 @@
 
 ---
 
+## Session — 2026-12-26 (SteamLite v15)
+
+### [steamlite] — SteamLite v15 published (asset replaced, catalog 15, agent-src p13)
+- Why: user (Odin 3 Portal, 2026-12-26 1:11 AM EST): "1 yes" to publishing it, "update the release for steamlite itself and asset file as usual". For DirectGames' "Start offline".
+- What: `steamlite.tzst` (19,912,859 bytes, MD5 4823B7F90BBF6E0CB7A1832CBBA01D1E) = the v14 package with agent p13 (steam.exe d092b5b1, Bannerlator 638482ee on feat/steamlite-offline, CI run 51903216544) + steamlite.version 15 / SOURCE.txt; Valve files unchanged. Put together on GitHub (tmp/steamlite-v15, run 51907759083).
+- No gap for users: first the package under its own name steamlite-v15.tzst with the catalog pointing at it, then the usual steamlite.tzst replaced, then the catalog back to the usual address.
+- Proof level (Odin 3 Portal, DirectGames): Left 4 Dead 2 online, offline, and offline without any internet. Bannerlator with v15 not tried; without WN_STEAM_OFFLINE the agent works as p12.
+- Backups: v14 asset /sdcard/Download/steamlite-v14-published-backup.tzst (MD5 BDAF37A1…) on the Odin; ref refs/backup/20261226/main-before-steamlite-v15.
+
 ## Session — 2026-12-23
 
 ### [catalog] — FEXCore-2612.1-PPA + FEXCore-2612.1-PPA-unix (7183fe70)
