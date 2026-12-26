@@ -1,0 +1,31 @@
+SteamLite — corresponding source (GPL-3.0)
+==========================================
+steam.exe is Bannerlator's clean-room Steam agent, derived from WinNative (GPL-3.0).
+Corresponding source for THIS binary (agent p13, 2026-12-26, package v15):
+  https://github.com/The412Banner/Bannerlator/tree/638482ee679c4138568e72a1f4ddddaada0b81fc/tools/steamlite-agent
+  (main.cpp, clean_shutdown.cpp/.h, agent_channel.h, agent_friends.h,
+  steam_input.h); mirrored in
+  https://github.com/The412Banner/winlator-contents/tree/main/steamlite/agent-src
+  Built by Bannerlator CI run 51903216544 ("Build SteamLite agent") from
+  commit 638482ee (branch feat/steamlite-offline). Build:
+  x86_64-w64-mingw32-g++-posix -std=c++17 -O2 -s -static -static-libgcc \
+    -static-libstdc++ -Wl,--subsystem,windows -I. -o steam.exe \
+    main.cpp clean_shutdown.cpp -ladvapi32 -lws2_32
+p13 change (vs p12): WN_STEAM_OFFLINE=1 starts the game in Steam's own offline
+  mode, with what the client kept from an earlier online start; messages no
+  longer name one app.
+p12 (v14): the app's "friends_on" channel command starts the
+  friends/chat relay during a game launched without BL_AGENT_FRIENDS=1
+  (answered with a "friends_on" event); older apps never send it.
+p11 (v13): runs on Valve client 11157027 too (Steam Input slots per
+  pinned build, RequestCurrentStats trailing bool passed as false).
+p10 (v12): before an EA launch, deletes EA licence files older than
+  10 min so EA fetches a fresh licence (OOA 4.2 cannot renew with the JWS token).
+p9 (v11): steam:// URL launch (EA Desktop Play inside a container
+  desktop): app from the URL, game + settings from C:\<appid>.spec, self-restart
+  with PROTON_DISABLE_LSTEAMCLIENT=1, 60 s hold after the game, process ends
+  after the clean logoff. Shortcut launches unchanged.
+p8 (v10): passes the shortcut's launch arguments (WN_STEAM_USER_ARGS); ported
+  from Winlator Ludashi 54fa905f by StevenMXZ (GPL-3.0).
+The GPL applies to steam.exe only. The Valve components below are NOT under
+the GPL and are not our work — see VALVE_COMPONENTS.txt.
