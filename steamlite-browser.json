@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "category": "steam-client",
+  "release": "directgames-parts",
+  "name": "SteamLite with Steam's browser",
+  "version": 1,
+  "url": "https://github.com/The412Banner/Nightlies/releases/download/directgames-parts/steamlite-browser-1.tzst",
+  "file_size": 19890585,
+  "file_checksum": "C8644BF9DBF1579886B11B0A7723FD7A",
+  "note": "For DirectGames only, and there only for games that show web pages through Steam (ISteamHTMLSurface), such as Halo Infinite's Xbox sign-in. The package steamlite.json (v15) with an agent that can also start Valve's steamwebhelper.exe; that one is fetched from Valve (browser.json inside). Same Valve files as v15 (build 11157027). Source and licences: SOURCE.txt, NOTICE.md and VALVE_COMPONENTS.txt inside. All other games and Bannerlator keep using steamlite.json."
+}
