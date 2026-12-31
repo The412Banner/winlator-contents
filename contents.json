@@ -264,6 +264,12 @@
     "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/Box64-Hybrid/WOWBox64-0.4.6-Hybrid.wcp"
   },
   {
+    "type": "Box64EC",
+    "verName": "Box64EC-0.4.6",
+    "verCode": "0",
+    "remoteUrl": "https://github.com/The412Banner/Nightlies/releases/download/box64-0.4.6/Box64EC-0.4.6.wcp"
+  },
+  {
     "type": "DXVK",
     "verName": "dxvk-sarek-v1.14.1",
     "verCode": "0",
