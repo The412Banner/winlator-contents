@@ -6,6 +6,14 @@
 
 ---
 
+## Session — 2026-12-31
+
+### [catalog] — Box64 0.4.6 stable (6 rows, 241 -> 247)
+- Why: user (Odin 3 Portal, 2026-12-31 6:04 AM EST): publish 0.4.6 "same way as all stable releases".
+- Rows: Box64-0.4.6, -Bionic, -Hybrid-Native, -Hybrid-Bionic, WOWBox64-0.4.6, WOWBox64-0.4.6-Hybrid; same shape as the 0.4.4 rows. Files: Nightlies releases Box64 / Box64-Bionic / Box64-Hybrid / Wowbox64 (also all six in `box64-0.4.6`), publish run 52953896303.
+- All 6 URLs downloaded, contents == the nightly-20261231-032305 binaries. NOT device-tested.
+- Backup: `refs/backup/20261231/main-before-box64-0.4.6`.
+
 ## Session — 2026-12-26 (SteamLite v15)
 
 ### [steamlite] — SteamLite v15 published (asset replaced, catalog 15, agent-src p13)
