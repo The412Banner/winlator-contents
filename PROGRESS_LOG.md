@@ -8,6 +8,12 @@
 
 ## Session — 2026-12-31
 
+### [catalog] — Box64EC 0.4.6 (first Box64EC row, 247 -> 248)
+- Why: user (2026-12-31 6:21 AM EST): "yes" to a stable Box64EC after a quick game test.
+- File: Nightlies release `box64-0.4.6` Box64EC-0.4.6.wcp (sha256 f7d62be1…), publish run 52957369709. App versions that do not know the type skip the row.
+- Tested on the Odin 3 Portal (Bannerlator 3.5.0-pre2, DroidDeck-Proton 11.0-19.1 arm64ec): AIO vk/dx11/dx12/dx9 64-bit, Balatro to its menu, Mewgenics starts; WOWBox64-0.4.6 with the 32-bit AIO dx11. Installed by hand, not through the app's list.
+- Backup: `refs/backup/20261231/main-before-box64ec-0.4.6`.
+
 ### [catalog] — Box64 0.4.6 stable (6 rows, 241 -> 247)
 - Why: user (Odin 3 Portal, 2026-12-31 6:04 AM EST): publish 0.4.6 "same way as all stable releases".
 - Rows: Box64-0.4.6, -Bionic, -Hybrid-Native, -Hybrid-Bionic, WOWBox64-0.4.6, WOWBox64-0.4.6-Hybrid; same shape as the 0.4.4 rows. Files: Nightlies releases Box64 / Box64-Bionic / Box64-Hybrid / Wowbox64 (also all six in `box64-0.4.6`), publish run 52953896303.
