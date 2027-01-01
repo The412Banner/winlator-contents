@@ -6,6 +6,14 @@
 
 ---
 
+## Session — 2027-01-01
+
+### [steamlite] — SteamLite v17 (agent p15)
+- Why: user (7:11 AM EST): "1 yes" to publishing the new helper. Counter-Strike: Global Offensive (app 4465480) broke down with v15 at every start; controllers never got a layout; a DirectX installer stopped starts with an error box.
+- Only steam.exe (Bannerlator `34f72318`, branch fix/steamlite-directx, CI 53099547804, MD5 b0b779cd), SOURCE.txt and steamlite.version differ from v15; Valve files compared in the workflow run 53136776969. Version 16 = the variant with Steam's browser (steamlite-browser.json).
+- Tested on the Odin 3 Portal in DirectGames: protected start, VAC servers, sticks + buttons, match by the user. NOT tested in Bannerlator.
+- Backup: `refs/backup/20270101/main-before-steamlite-v17`; package v15 = Odin Download/steamlite-v15-published-backup.tzst (MD5 4823B7F9).
+
 ## Session — 2026-12-31
 
 ### [catalog] — Box64EC 0.4.6 (first Box64EC row, 247 -> 248)

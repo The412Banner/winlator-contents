@@ -1,7 +1,7 @@
 # SteamLite agent (steam.exe) — corresponding source
 
 GPL-3.0 clean-room Steam agent shipped inside `steamlite.tzst` (release `steamlite-v1`,
-package version 15, agent "p13", 2026-12-26). Derived from WinNative's
+package version 17, agent "p15", 2027-01-01). Derived from WinNative's
 `wn-steam-launcher` (GPL-3.0) — see NOTICE.md for attribution and the change history.
 
 Build (MinGW-w64, x86_64 PE; runs in-Wine under Proton arm64ec + FEX):
@@ -52,3 +52,9 @@ Agent p13 (2026-12-26): Steam's own offline mode. With WN_STEAM_OFFLINE=1 the ag
 game with what the client kept from an earlier online start of that game; no server is used. Another client build is
 refused by its link time. Nothing kept: event login_failed "OfflineNotReady", exit code 8. Without the variable the
 agent works as p12 and turns a kept offline mode off again.
+
+Agent p15 (2027-01-01, package v17): `LoadConfigFromVDFString` takes a block of 28 bytes of options last (read off client
+11157027, steamclient64+0x60bb89). With nothing there it returns without loading the layout, with something else it breaks
+down; now the values the client itself starts with are given. The packed `directx_*_redist.exe` of a game is unpacked to
+C:\windows\temp\wn-directx and its DXSETUP run with /silent, unless DXSETUP lies beside it; each installer that has ended is
+noted at once. (p14 is the variant with Steam's browser for DirectGames, `steamlite-browser.json`.)
